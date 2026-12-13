@@ -3,24 +3,21 @@
 # 145 = 1! + 4! + 5! = 1 + 24 + 120 = 145 -> True
 # 123 = 1! + 2! + 3! = 1 + 2 + 6 = 9 -> False
 
-def digit(num):
+def fact(num):
+   f = 1
+   for i in range(num,1,-1):
+      f *= i
+   return f
+def strong(num):
    temp = num
-   sum = 0
-   while temp > 0:
-      dig = temp % 10
-      sum = (sum * 10) + dig
-      temp = temp // 10
-   return dig
-num = int(input("Enter a number = "))
-dig = digit(num)
-def fact(dig):
-      while(num > 0):
-       f = 1
-       for i in range(dig,1,-1):
-         f = f * i
-         final_f = final_f + f
-      return final_f
-def strong(final_f):
-   if num == final_f:
-      return f"{num} is a Strong Number."
-print(strong(num))
+   res = 0
+   while(num > 0):
+      d = num % 10
+      res += fact(d)
+      num = num // 10
+   if(res == temp):
+      return True
+   else:
+      return False
+a = int(input("Enter a Number = "))
+print(strong(a))
