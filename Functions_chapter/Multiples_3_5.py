@@ -1,13 +1,12 @@
-def add(a):
-    sum = 0
-    sum = sum + a
+def add(a,b):
+    sum = a + b
     return sum
 def multi_3_5(a):
     sum = 0
     li = []
     for i in range(0,a+1):
         if(i % 3 == 0 or i % 5 == 0):
-            sum += add(i)
+            sum = add(sum,i)
             li.append(i)
             continue
     return f" The Sum is = {sum} and Multiples is = {li}"
